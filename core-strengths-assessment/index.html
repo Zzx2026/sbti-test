@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="个人核心优势测评 — 测准核心优势，少走成长弯路" />
+    <title>个人核心优势测评</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              soft: '0 4px 24px rgba(15, 23, 42, 0.08)',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        min-height: 100dvh;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="app" class="mx-auto min-h-dvh max-w-lg pb-safe">
+      <div
+        id="test-banner"
+        hidden
+        class="sticky top-0 z-50 border-b border-amber-300/80 bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950"
+      >
+        测试版 · 不收费 · 答完问卷即可查看完整报告
+      </div>
+      <!-- 首页 -->
+      <section data-section="home" class="px-4 py-8">
+        <header class="text-center">
+          <p class="text-xs font-medium uppercase tracking-widest text-indigo-600">Strengths · 优势测评</p>
+          <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">个人核心优势测评</h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-600">测准核心优势，少走成长弯路</p>
+        </header>
+
+        <div class="mt-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+          <ul class="space-y-4 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">1</span>
+              <span><strong class="text-slate-900">100 道</strong>情景单选题，每题四个程度选项，约 15～25 分钟完成。</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">2</span>
+              <span>参考<strong class="text-slate-900">执行力、影响力、关系建立、战略思维</strong>四大维度与<strong class="text-slate-900"> 34 项常见才干</strong>设计。</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">3</span>
+              <span>自动生成你的<strong class="text-slate-900"> TOP10 核心优势</strong>排序；付费解锁完整解读与职场建议。</span>
+            </li>
+          </ul>
+          <p id="home-status" class="mt-6 rounded-2xl bg-slate-50 px-4 py-3 text-center text-sm text-slate-600">尚未开始测评</p>
+          <div class="mt-6 flex flex-col gap-3">
+            <button
+              id="btn-start"
+              type="button"
+              class="w-full rounded-2xl bg-slate-900 py-3.5 text-base font-semibold text-white shadow-soft transition active:scale-[0.99]"
+            >
+              开始测评
+            </button>
+            <button
+              id="btn-continue"
+              type="button"
+              hidden
+              class="w-full rounded-2xl border border-slate-200 bg-white py-3.5 text-base font-semibold text-slate-900 transition active:scale-[0.99]"
+            >
+              继续答题
+            </button>
+            <button
+              id="btn-reset"
+              type="button"
+              class="w-full py-2 text-sm text-slate-500 underline-offset-2 hover:text-slate-700 hover:underline"
+            >
+              清空进度重来
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-8 text-center text-xs leading-relaxed text-slate-400">
+          本测评仅供自我探索与成长参考，不构成心理咨询或职业鉴定结论。<br />
+          © <span id="year"></span> 个人核心优势测评
+        </p>
+      </section>
+
+      <!-- 答题 -->
+      <section data-section="quiz" hidden class="flex min-h-dvh flex-col px-4 py-6">
+        <div class="mb-4 flex items-center justify-between gap-2">
+          <a href="#home" class="text-sm font-medium text-slate-500 hover:text-slate-800">← 首页</a>
+          <span id="quiz-progress-text" class="text-sm font-semibold text-slate-700">第 1 / 100 题</span>
+        </div>
+        <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+          <div id="quiz-bar" class="h-full w-[1%] rounded-full bg-indigo-600 transition-[width] duration-300" style="width: 1%"></div>
+        </div>
+
+        <div class="mt-6 flex flex-1 flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="quiz-domain-badge" class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">执行力</span>
+            <span class="text-xs text-slate-400">单选 · 按最近半年真实感受作答</span>
+          </div>
+          <p id="quiz-text" class="mt-5 text-lg font-medium leading-relaxed text-slate-900"></p>
+
+          <div id="quiz-options" class="mt-8 flex flex-col gap-3">
+            <button type="button" data-opt="0" class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-800 transition hover:border-indigo-300">非常符合</button>
+            <button type="button" data-opt="1" class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-800 transition hover:border-indigo-300">比较符合</button>
+            <button type="button" data-opt="2" class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-800 transition hover:border-indigo-300">不太符合</button>
+            <button type="button" data-opt="3" class="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-medium text-slate-800 transition hover:border-indigo-300">完全不符合</button>
+          </div>
+
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-6">
+            <label class="flex items-center gap-2 text-sm text-slate-600">
+              跳转到
+              <select id="quiz-jump" class="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-sm"></select>
+            </label>
+            <div class="flex gap-2">
+              <button type="button" id="btn-prev" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-800">上一题</button>
+              <button type="button" id="btn-next" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white">下一题</button>
+            </div>
+          </div>
+          <a id="link-preview-from-quiz" href="#preview" class="mt-4 block text-center text-sm text-indigo-600 hover:underline">答完 100 题后查看结果 →</a>
+        </div>
+      </section>
+
+      <!-- 结果预览 -->
+      <section data-section="preview" hidden class="px-4 py-6">
+        <a href="#home" class="text-sm font-medium text-slate-500 hover:text-slate-800">← 首页</a>
+        <h2 class="mt-4 text-xl font-bold text-slate-900">你的 TOP10 核心优势</h2>
+        <p id="preview-subtitle" class="mt-2 text-sm text-slate-600">以下为免费简略版：名称、维度与一句话摘要。</p>
+
+        <div id="preview-brief" class="mt-6 space-y-4"></div>
+
+        <div id="preview-paid-tip" class="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+          <p class="font-semibold text-amber-900">完整报告</p>
+          <p id="pay-copy-preview" class="mt-2 text-amber-950/90"></p>
+          <button
+            type="button"
+            id="btn-go-pay"
+            class="mt-4 w-full rounded-2xl bg-amber-500 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-amber-600 active:scale-[0.99]"
+          >
+            ¥9.99 解锁完整报告
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="btn-go-report"
+          hidden
+          class="mt-8 w-full rounded-2xl bg-slate-900 py-3.5 text-base font-semibold text-white shadow-soft"
+        >
+          查看完整报告
+        </button>
+      </section>
+
+      <!-- 付费 -->
+      <section data-section="pay" hidden class="px-4 py-6">
+        <a href="#preview" id="link-back-preview" class="text-sm font-medium text-slate-500 hover:text-slate-800">← 返回结果</a>
+        <h2 class="mt-4 text-xl font-bold text-slate-900">解锁完整报告</h2>
+        <p class="mt-2 text-lg font-bold text-indigo-600">¥<span id="price-display">9.99</span></p>
+        <p id="pay-copy-main" class="mt-3 text-sm leading-relaxed text-slate-600"></p>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+            <p class="text-sm font-semibold text-slate-800">微信支付</p>
+            <div class="mx-auto mt-3 flex h-40 w-40 items-center justify-center rounded-xl bg-slate-100 text-xs text-slate-500" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="h-36 w-36" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="120" fill="#fff" />
+                <path
+                  fill="#09BB07"
+                  d="M20 20h35v35H20V20zm45 0h35v35H65V20zM20 65h35v35H20V65zm45 0h35v35H65V65z"
+                />
+                <text x="60" y="112" text-anchor="middle" font-size="8" fill="#64748b">请替换为真实收款码</text>
+              </svg>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">扫码支付后点击下方按钮</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center shadow-sm">
+            <p class="text-sm font-semibold text-slate-800">支付宝</p>
+            <div class="mx-auto mt-3 flex h-40 w-40 items-center justify-center rounded-xl bg-slate-100 text-xs text-slate-500" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="h-36 w-36" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="120" fill="#fff" />
+                <path
+                  fill="#1677FF"
+                  d="M25 35h70v10H25V35zm0 20h45v10H25V55zm0 20h60v10H25V75zm0 20h35v10H25V95z"
+                />
+                <text x="60" y="112" text-anchor="middle" font-size="8" fill="#64748b">请替换为真实收款码</text>
+              </svg>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">扫码支付后点击下方按钮</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-paid"
+          class="mt-8 w-full rounded-2xl bg-indigo-600 py-3.5 text-base font-semibold text-white shadow-soft transition hover:bg-indigo-700 active:scale-[0.99]"
+        >
+          我已完成支付
+        </button>
+        <p class="mt-4 text-center text-xs text-slate-400">演示环境：点击按钮即在本地解锁，正式环境请接入真实支付回调。</p>
+      </section>
+
+      <!-- 完整报告 -->
+      <section data-section="report" hidden class="px-4 py-6 pb-12">
+        <a href="#preview" id="link-back-home" class="text-sm font-medium text-slate-500 hover:text-slate-800">← 返回结果概览</a>
+        <h2 class="mt-4 text-xl font-bold text-slate-900">完整优势报告</h2>
+        <p id="report-subtitle" class="mt-2 text-sm text-slate-600">完整解读含职场与生活维度（详见下方各块）。</p>
+        <div id="report-full" class="mt-6 space-y-6"></div>
+      </section>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/report-detail.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      (function () {
+        var d = window.STRENGTHS_DATA;
+        document.getElementById('price-display').textContent = d.PRICE_TEXT;
+        document.getElementById('pay-copy-main').textContent = d.PAY_COPY;
+        document.getElementById('pay-copy-preview').textContent = d.PAY_COPY;
+      })();
+    </script>
+  </body>
+</html>
